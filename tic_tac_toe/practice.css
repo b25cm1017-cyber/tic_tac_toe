@@ -1,63 +1,304 @@
-*{
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-body{
-    background-color: #81B29A;
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #eaffea;
     text-align: center;
+    background:
+        radial-gradient(ellipse at top left, #164e3b 0%, transparent 45%),
+        radial-gradient(ellipse at bottom right, #07505a 0%, transparent 45%),
+        linear-gradient(135deg, #071b16, #092b25, #061b25);
+    overflow-x: hidden;
 }
-.container{
-    height:70vh;
-     display:flex;
-    flex-wrap:wrap;
-    justify-content: center;
-    align-items: center;
 
+/* Common heading */
+
+h1 {
+    color: #a8ff78;
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #65ff80;
+    margin-bottom: 12px;
 }
-.game{
-    height: 60vmin;
-    width: 60vmin;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content: center;
-    align-items: center;
-    gap:1.5vmin;
+
+.subtitle {
+    color: #9de8d0;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
 }
-.box{
-    height:18vmin;
-    width:18vmin;
-   border: 2px solid #3D405B;
-  color:#E07A5F;
-    font-size: 10vmin;
-   
-  
+
+.hide {
+    display: none !important;
 }
-.reset{
-    padding: 1vmin 2vmin;
-    font-size: 2vmin;
-    
-}
-.nwgame{
-    padding: 1vmin 2vmin;
-    font-size: 2vmin;
-    background-color: #3D405B;
-}
-#msg{
-    font-size: 9vmin;
-   
-      background-color: #3D405B;
-}
-.msg-container{
-  
-    height: 100vmin;
-    color:bisque;
+
+/* Home screen */
+
+.home-screen {
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;flex-direction: column;
-    gap: 4rem;
+    align-items: center;
+    padding: 30px 15px;
+}
 
+.home-screen h1 {
+    font-size: 3.5rem;
 }
-.hide{
-    display: none;
+
+.mode-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
 }
+
+.mode-card {
+    width: 260px;
+    padding: 30px 22px;
+    border: 1px solid #3b9c76;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #103d31, #102c35);
+    box-shadow: 0 0 18px #00a87935;
+    transition: 0.3s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-8px);
+    border-color: #a8ff78;
+    box-shadow: 0 0 25px #55ff9a70;
+}
+
+.mode-card h2 {
+    color: #a8ff78;
+    margin-bottom: 15px;
+}
+
+.mode-card p {
+    color: #b6d9cf;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.mode-card button,
+#resetBtn,
+#nwgame {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    color: #06251c;
+    font-size: 1rem;
+    font-weight: bold;
+    background: linear-gradient(90deg, #a8ff78, #38d9b0);
+    box-shadow: 0 0 12px #5cffaa55;
+    transition: 0.3s;
+}
+
+.mode-card button:hover,
+#resetBtn:hover,
+#nwgame:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 22px #a8ff78;
+}
+
+/* Game screen */
+
+#gameScreen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+#modeTitle {
+    color: #66e8d1;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+#backHome {
+    align-self: flex-start;
+    margin-bottom: 15px;
+    padding: 9px 18px;
+    border: 1px solid #42c9a1;
+    border-radius: 20px;
+    background: #103d31;
+    color: #a8ffca;
+}
+
+#backHome:hover {
+    background: #17644e;
+}
+
+/* Scoreboard */
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 15px 0 20px;
+}
+
+.score-card {
+    min-width: 95px;
+    padding: 13px 18px;
+    border: 1px solid #398c76;
+    border-radius: 13px;
+    background: #10352f;
+    box-shadow: 0 0 12px #00b98b30;
+}
+
+.score-card p {
+    color: #b5e8d5;
+    font-size: 0.85rem;
+}
+
+.score-card span {
+    display: block;
+    color: #a8ff78;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#turn {
+    color: #6ee7d2;
+    font-size: 1.2rem;
+    margin: 10px 0 20px;
+}
+
+/* Game board */
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid #398c76;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #103b32, #0a2930);
+    box-shadow: 0 0 25px #00c99a35;
+}
+
+.box {
+    height: 100px;
+    width: 100px;
+    border: 1px solid #397d6b;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #17483b, #123943);
+    color: #eaffea;
+    font-size: 2.8rem;
+    font-weight: bold;
+    box-shadow: inset 0 0 10px #001d20;
+    transition: 0.2s;
+}
+
+.box:hover:enabled {
+    background: #20634d;
+    border-color: #a8ff78;
+    transform: scale(1.04);
+}
+
+/* Player colors */
+
+.box.x {
+    color: #55eaff;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.box.o {
+    color: #a8ff78;
+    text-shadow: 0 0 15px #7cff4b;
+}
+
+/* Winning boxes */
+
+.box.win {
+    background: #286c42;
+    border: 2px solid #b6ff4a;
+    box-shadow: 0 0 20px #9dff54;
+}
+
+/* Reset button */
+
+#resetBtn {
+    margin-top: 25px;
+}
+
+/* Winner message */
+
+.msg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    background: #031510eF;
+    backdrop-filter: blur(8px);
+}
+
+#msg {
+    color: #a8ff78;
+    font-size: 2.5rem;
+    text-shadow: 0 0 18px #7cff4b;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .home-screen h1 {
+        font-size: 2.5rem;
+    }
+
+    .mode-card {
+        width: 90%;
+    }
+
+    .game {
+        grid-template-columns: repeat(3, 85px);
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .box {
+        width: 85px;
+        height: 85px;
+        font-size: 2.3rem;
+    }
+
+    #msg {
+        font-size: 1.8rem;
+    }
+}
+
+
+
