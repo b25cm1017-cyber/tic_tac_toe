@@ -7,17 +7,14 @@
     <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="practice.css">
 </head>
-
 <body>
 
     <!-- HOME PAGE -->
     <section class="home-screen" id="homeScreen">
-
         <h1>TIC TAC TOE</h1>
         <p class="subtitle">Choose Your Game Mode</p>
 
         <div class="mode-container">
-
             <div class="mode-card">
                 <div class="mode-icon">🤖</div>
                 <h2>Play vs Computer</h2>
@@ -31,22 +28,17 @@
                 <p>Play with another player</p>
                 <button id="friendBtn">Play Now</button>
             </div>
-
         </div>
-
     </section>
-
 
     <!-- GAME PAGE -->
     <main id="gameScreen" class="hide">
-
         <h1>Tic Tac Toe</h1>
         <p class="subtitle" id="modeTitle">Play with Friend</p>
 
         <button id="backHome" class="back-btn">← Back to Home</button>
 
         <div class="scoreboard">
-
             <div class="score-card">
                 <p id="xLabel">Player X</p>
                 <h2 id="xscore">0</h2>
@@ -61,7 +53,6 @@
                 <p id="oLabel">Player O</p>
                 <h2 id="oscore">0</h2>
             </div>
-
         </div>
 
         <div class="turn">
@@ -70,26 +61,20 @@
 
         <div class="container">
             <div class="game">
-
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
-
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
-
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
                 <button class="box" type="button"></button>
-
             </div>
         </div>
 
-        <button class="reset" id="resetBtn">Reset Game</button>
-
+        <button id="resetBtn">Reset Game</button>
     </main>
-
 
     <!-- WINNER MESSAGE -->
     <div class="msg-container hide" id="msgContainer">
@@ -97,8 +82,6 @@
         <button id="nwgame">New Game</button>
     </div>
 
-
     <script src="practice.js"></script>
-
 </body>
 </html>

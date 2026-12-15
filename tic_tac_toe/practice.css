@@ -17,8 +17,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Common heading */
-
 h1 {
     color: #a8ff78;
     font-size: 2.8rem;
@@ -169,11 +167,10 @@ button {
     font-size: 0.85rem;
 }
 
-.score-card span {
+.score-card h2 {
     display: block;
     color: #a8ff78;
     font-size: 1.6rem;
-    font-weight: bold;
     margin-top: 5px;
 }
 
@@ -258,7 +255,7 @@ button {
     justify-content: center;
     align-items: center;
     gap: 25px;
-    background: #031510eF;
+    background: #031510ef;
     backdrop-filter: blur(8px);
 }
 
@@ -299,6 +296,7 @@ button {
         font-size: 1.8rem;
     }
 }
+
 
 
 
